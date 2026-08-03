@@ -137,34 +137,11 @@ docker-notes-app/
 │   ├── Dockerfile            # Multi-stage: SDK build → Runtime serve
 │   └── NotesApi.csproj
 │
-├── .github/
-│   └── workflows/
-│       └── docker-build.yml  # CI/CD — build + push to Docker Hub
 │
 ├── docker-compose.yml        # Orchestrates all 3 services
 ├── .env.example              # Template for environment variables
 └── README.md
 ```
-
----
-
-## 🔒 CI/CD Pipeline
-
-On every push to `main`, GitHub Actions:
-1. Builds the **backend** Docker image (ASP.NET Core)
-2. Builds the **frontend** Docker image (React + Nginx)
-3. Pushes both to **Docker Hub** with `latest` + git SHA tags
-4. Jobs run in **parallel** for speed
-
-### Setting up GitHub Secrets
-
-In your GitHub repo → Settings → Secrets → Actions:
-
-| Secret | Value |
-|--------|-------|
-| `DOCKERHUB_USERNAME` | Your Docker Hub username |
-| `DOCKERHUB_TOKEN` | Docker Hub Access Token (not password) |
-
 ---
 
 ## 🐳 Docker Highlights
